@@ -43,7 +43,7 @@ Send a request via http with custom method
     saveTo: /file_downloaded.txt                                # Request file from server then download and save to this path
     validate:                                                   # Validate response after request done. Reference to [Validate](https://github.com/doanthuanthanh88/yaml-scene/wiki#Validate)
       - title: Response status is valid
-        chai: ${expect($.response.status).to.equal(200)}        # `$.response` is response data after send a request
+        chai: ${expect($.response.status).to.equal(200)}        # `$.response` is response data after send a request. ($.params, $.query...)
 ```
 
 
@@ -217,8 +217,8 @@ Mock API server
 
     routers:                                    # Defined routes
 
-      # Server static files
-      - serveIn: [./assets]                     # All of files in list will be served after request to
+      # Serve static files
+      - serveIn: [./assets]                     # All of files in the list folders will be served after request to
 
       # Server upload API
       - path: /upload                           # Upload path. Default method is POST
@@ -263,7 +263,7 @@ Mock API server
       - method: GET                             # Request method (POST, PUT, PATCH, DELETE, HEAD)
                                                 # - Default method is GET
         path: /posts/:id                        # Request path
-        handler: |                              # Handle code which handle request and response data
+        handler: !function |                    # Handle code which handle request and response data
           // _: this, 
           // __: this.proxy, 
           // params: Request params
