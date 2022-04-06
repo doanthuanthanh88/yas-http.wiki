@@ -3,22 +3,24 @@
 | Element | Description |  
 |---|---|  
 | API | --- |
-|[yas-http/Api](#yas-http%2FApi)| Send a request via http with custom method ...|  
-|[yas-http/Delete](#yas-http%2FDelete)| Send a DELETE request via http ...|  
-|[yas-http/Get](#yas-http%2FGet)| Send a GET request via http ...|  
-|[yas-http/Patch](#yas-http%2FPatch)| Send a Patch request via http ...|  
-|[yas-http/Post](#yas-http%2FPost)| Send a Post request via http ...|  
-|[yas-http/Put](#yas-http%2FPut)| Send a Put request via http ...|  
-|[yas-http/Head](#yas-http%2FHead)| Send a Head request via http ...|  
-|[yas-http/Server](#yas-http%2FServer)| Mock API server ...|  
-|[yas-http/Doc/MD](#yas-http%2FDoc%2FMD)| Document api to markdown format ...|  
-|[yas-http/Summary](#yas-http%2FSummary)| Summary after all of apis in scene executed done. (It's should be the last step) ...|  
+|[yas-http/Api](#user-content-api-yas-http%2fapi)| Send a request via http with custom method ...|  
+|[yas-http/Delete](#user-content-api-yas-http%2fdelete)| Send a DELETE request via http ...|  
+|[yas-http/Get](#user-content-api-yas-http%2fget)| Send a GET request via http ...|  
+|[yas-http/Patch](#user-content-api-yas-http%2fpatch)| Send a Patch request via http ...|  
+|[yas-http/Post](#user-content-api-yas-http%2fpost)| Send a Post request via http ...|  
+|[yas-http/Put](#user-content-api-yas-http%2fput)| Send a Put request via http ...|  
+|[yas-http/Head](#user-content-api-yas-http%2fhead)| Send a Head request via http ...|  
+|[yas-http/Server](#user-content-api-yas-http%2fserver)| Mock API server ...|  
+|[yas-http/Doc/MD](#user-content-doc%2c%20api-yas-http%2fdoc%2fmd)| Document api to markdown format ...|  
+|[yas-http/Summary](#user-content-api-yas-http%2fsummary)| Summary after all of apis in scene executed done. (It's should be the last step) ...|  
 | DOC | --- |
-|[yas-http/Doc/MD](#yas-http%2FDoc%2FMD)| Document api to markdown format ...|  
+|[yas-http/Doc/MD](#user-content-doc%2c%20api-yas-http%2fdoc%2fmd)| Document api to markdown format ...|  
   
   
 # Details
-## yas-http/Api <a name="yas-http/Api"></a>
+<a id="user-content-api-yas-http%2fapi" name="user-content-api-yas-http%2fapi"></a>
+## yas-http/Api
+`Api`  
 Send a request via http with custom method  
 
 ```yaml
@@ -26,10 +28,10 @@ Send a request via http with custom method
     title: Update a product                                     # Api name
     description: It's only serve content for admin              # Api description
     doc: true                                                   # Document it. Reference to "yas-http/Doc/MD"
-    doc: 
+    doc:
       tags: [USER]
     method: PUT                                                 # Request method (GET, POST, PUT, DELETE, PATCH, HEAD...)
-    baseURL: http://localhost:3000                              
+    baseURL: http://localhost:3000
     url: /product/:id
     params:                                                     # Request params. (In the example, url is "/product/1")
       id: 1
@@ -41,9 +43,9 @@ Send a request via http with custom method
       name: "thanh"
       file: !tag
         tags/binary: ./my_file.txt                              # Upload a file to server (content-type: multipart/form-data)
-    
+
     var: "responseData"                                         # Set response data to "responseData" in global vars
-    
+
     var:                                                        # Map response data to global vars
       status: ${$.response.status}
       responseData: ${$.response.data}
@@ -55,8 +57,11 @@ Send a request via http with custom method
         chai: ${expect($.response.status).to.equal(200)}        # `$.response` is response data after send a request. ($.params, $.query...)
 ```
 
+<br/>
 
-## yas-http/Delete <a name="yas-http/Delete"></a>
+<a id="user-content-api-yas-http%2fdelete" name="user-content-api-yas-http%2fdelete"></a>
+## yas-http/Delete
+`Api`  
 Send a DELETE request via http  
 
 ```yaml
@@ -64,7 +69,7 @@ Send a DELETE request via http
     title: Delete a product                                     # Api name
     description: It's only serve content for admin              # Api description
     doc: true                                                   # Push it to queue to export to doc in element `yas-http/Doc/MD`
-    baseURL: http://localhost:3000                              
+    baseURL: http://localhost:3000
     url: /product/:id
     params:                                                     # Request params. (In the example, url is "/product/1")
       id: 1
@@ -78,8 +83,11 @@ Send a DELETE request via http
         chai: ${expect($.response.status).to.equal(204)}
 ```
 
+<br/>
 
-## yas-http/Get <a name="yas-http/Get"></a>
+<a id="user-content-api-yas-http%2fget" name="user-content-api-yas-http%2fget"></a>
+## yas-http/Get
+`Api`  
 Send a GET request via http  
 
 ```yaml
@@ -87,7 +95,7 @@ Send a GET request via http
     title: Get product details                                  # Api name
     description: It's only serve content for admin              # Api description
     doc: true                                                   # Push it to queue to export to doc in element `yas-http/Doc/MD`
-    baseURL: http://localhost:3000                              
+    baseURL: http://localhost:3000
     url: /product/:id
     params:                                                     # Request params. (In the example, url is "/product/1")
       id: 1
@@ -102,8 +110,11 @@ Send a GET request via http
         chai: ${expect($.response.status).to.equal(200)}
 ```
 
+<br/>
 
-## yas-http/Patch <a name="yas-http/Patch"></a>
+<a id="user-content-api-yas-http%2fpatch" name="user-content-api-yas-http%2fpatch"></a>
+## yas-http/Patch
+`Api`  
 Send a Patch request via http  
 
 ```yaml
@@ -111,7 +122,7 @@ Send a Patch request via http
     title: Update a product                                     # Api name
     description: It's only serve content for admin              # Api description
     doc: true                                                   # Push it to queue to export to doc in element `yas-http/Doc/MD`
-    baseURL: http://localhost:3000                              
+    baseURL: http://localhost:3000
     url: /product/:id
     params:                                                     # Request params. (In the example, url is "/product/1")
       id: 1
@@ -123,9 +134,9 @@ Send a Patch request via http
       name: "thanh"
       file: !tag
         tags/binary: ./my_file.txt                              # Upload a file to server (content-type: multipart/form-data)
-    
+
     var: "responseData"                                         # Set response data to "responseData" in global vars
-    
+
     var:                                                        # Map response data to global vars
       status: ${$.response.status}
       responseData: ${$.response.data}
@@ -136,8 +147,11 @@ Send a Patch request via http
         chai: ${expect($.response.status).to.equal(200)}
 ```
 
+<br/>
 
-## yas-http/Post <a name="yas-http/Post"></a>
+<a id="user-content-api-yas-http%2fpost" name="user-content-api-yas-http%2fpost"></a>
+## yas-http/Post
+`Api`  
 Send a Post request via http  
 
 ```yaml
@@ -145,7 +159,7 @@ Send a Post request via http
     title: Create a new product                                 # Api name
     description: It's only serve content for admin              # Api description
     doc: true                                                   # Push it to queue to export to doc in element `yas-http/Doc/MD`
-    baseURL: http://localhost:3000                              
+    baseURL: http://localhost:3000
     url: /:companyID/product
     params:                                                     # Request params. (In the example, url is "/1/product")
       companyID: 1
@@ -157,21 +171,24 @@ Send a Post request via http
       name: "thanh"
       file: !tag
         tags/binary: ./my_file.txt                              # Upload a file to server (content-type: multipart/form-data)
-    
+
     var: "responseData"                                         # Set response data to "responseData" in global vars
-    
+
     var:                                                        # Map response data to global vars
       status: ${$.response.status}
       responseData: ${$.response.data}
-    
+
     timeout: 1s                                                 # Request timeout
     validate:                                                   # Validate response after request done. Reference to [Validate](https://github.com/doanthuanthanh88/yaml-scene/wiki#Validate)
       - title: Response status is valid
         chai: ${expect($.response.status).to.equal(200)}
 ```
 
+<br/>
 
-## yas-http/Put <a name="yas-http/Put"></a>
+<a id="user-content-api-yas-http%2fput" name="user-content-api-yas-http%2fput"></a>
+## yas-http/Put
+`Api`  
 Send a Put request via http  
 
 ```yaml
@@ -179,7 +196,7 @@ Send a Put request via http
     title: Update a product                                     # Api name
     description: It's only serve content for admin              # Api description
     doc: true                                                   # Push it to queue to export to doc in element `yas-http/Doc/MD`
-    baseURL: http://localhost:3000                              
+    baseURL: http://localhost:3000
     url: /product/:id
     params:                                                     # Request params. (In the example, url is "/product/1")
       id: 1
@@ -191,9 +208,9 @@ Send a Put request via http
       name: "thanh"
       file: !tag
         tags/binary: ./my_file.txt                              # Upload a file to server (content-type: multipart/form-data)
-    
+
     var: "responseData"                                         # Set response data to "responseData" in global vars
-    
+
     var:                                                        # Map response data to global vars
       status: ${$.response.status}
       responseData: ${$.response.data}
@@ -204,8 +221,11 @@ Send a Put request via http
         chai: ${expect($.response.status).to.equal(200)}
 ```
 
+<br/>
 
-## yas-http/Head <a name="yas-http/Head"></a>
+<a id="user-content-api-yas-http%2fhead" name="user-content-api-yas-http%2fhead"></a>
+## yas-http/Head
+`Api`  
 Send a Head request via http  
 
 ```yaml
@@ -213,7 +233,7 @@ Send a Head request via http
     title: Check product is availabled                          # Api name
     description: It's only serve content for admin              # Api description
     doc: true                                                   # Push it to queue to export to doc in element `yas-http/Doc/MD`
-    baseURL: http://localhost:3000                              
+    baseURL: http://localhost:3000
     url: /product/:id
     params:                                                     # Request params. (In the example, url is "/product/1")
       id: 1
@@ -227,21 +247,23 @@ Send a Head request via http
         chai: ${expect($.response.status).to.equal(204)}
 ```
 
+<br/>
 
-## yas-http/Server <a name="yas-http/Server"></a>
-Mock API server  
+<a id="user-content-api-yas-http%2fserver" name="user-content-api-yas-http%2fserver"></a>
+## yas-http/Server
+`Api`  
+Mock API server
 - Server static file
 - Support upload file then save to server
-- Server RESTFul API data 
+- Server RESTFul API data
 - Create APIs which auto handle CRUD data  
 
 ```yaml
 - yas-http/Server:
     title: Mock http request to serve data
-    https: true                                 # Server content via https
-    https:                                      # Server content via https with custom cert and key
-      key: 
-      cert: 
+    https:                                      # Server content via https with the cert and key
+      key:
+      cert:
     host: 0.0.0.0                               # Server host
     port: 8000                                  # Server port
 
@@ -256,26 +278,7 @@ Mock API server
                                                 # - Default method is POST
         uploadTo: ./uploadDir                   # Directory includes uploading files
 
-      # Create APIs which auto handle CRUD data
-      - path: '/posts'                          # Request static path
-        CRUD: true                              # Auto create full RESTful API
-                                                # - GET    /posts            : Return list posts
-                                                # - GET    /posts/:id        : Return post details by id
-                                                # - POST   /posts            : Create a new post
-                                                # - PUT    /posts/:id        : Replace entity of post to new post
-                                                # - PATCH  /posts/:id        : Only update some properties of post
-                                                # - DELETE /posts/:id        : Delete a post by id
-        dbFile: ./db.json                       # Store data to file. This make the next time, when server up will load data from the file.
-                                                # - Empty then it's stateless
-        clean: true                             # Clean db before server up
-        initData: [                             # Init data for request static path (/posts)
-          {
-            "id": 1,
-            "label": "label 01"
-          }
-        ]
-
-        # Create dynamic APIs which auto handle CRUD data with dynamic model
+      # Create dynamic APIs which auto handle CRUD data with dynamic model
       - path: '/:model'                         # Use this pattern to use with dynamic model name
         CRUD: true                              # Auto create full RESTful API
                                                 # - GET    /modelName            : Return list models
@@ -287,8 +290,8 @@ Mock API server
         dbFile: ./db.json                       # Store data to file. This make the next time, when server up will load data from the file.
                                                 # - Empty then it's stateless
         clean: true                             # Clean db before server up
-        initData: {                             # Init data for dynamic model name (/:model). 
-                                                # - Only init data when 
+        initData: {                             # Init data for dynamic model name (/:model) when db not existed or `clean`=true
+                                                # - Only init data when
                                                 #   + Db file not existed
                                                 #   + OR set "cleaned"
                                                 #   + OR not set dbFile
@@ -299,7 +302,7 @@ Mock API server
           users: [{                             # When you request /users, it returns the value
             "id": 1,
             "label": "user 01"
-          }]  
+          }]
         }
 
       # Create a API which you can customize response, path....
@@ -311,7 +314,7 @@ Mock API server
           statusMessage: OK                     # - Response status message
           headers:                              # - Response headers
             server: nginx
-          data: [                               # - Response data. 
+          data: [                               # - Response data.
             {                                   #   - Use some variables to replace value to response
               "id": ${+params.id},              # params:  Request params (/:id)
               "title": "title 1",               # headers: Request headers
@@ -324,8 +327,8 @@ Mock API server
                                                 # - Default method is GET
         path: /posts/:id                        # Request path
         handler: !function |                    # Handle code which handle request and response data
-          // _: this, 
-          // __: this.proxy, 
+          // _: this,
+          // __: this.proxy,
           // params: Request params
           // headers: Request headers
           // query: Request query string
@@ -339,11 +342,14 @@ Mock API server
           }, {
             id: 1
           })
-          
+
 ```
 
+<br/>
 
-## yas-http/Doc/MD <a name="yas-http/Doc/MD"></a>
+<a id="user-content-doc%2c%20api-yas-http%2fdoc%2fmd" name="user-content-doc%2c%20api-yas-http%2fdoc%2fmd"></a>
+## yas-http/Doc/MD
+`Doc, Api`  
 Document api to markdown format  
 
 ```yaml
@@ -352,10 +358,14 @@ Document api to markdown format
     description: Demo CRUD API to generate to markdown document
     signature: "[Doan Thuan Thanh](mailto:doanthuanthanh88@gmail.com)"
     outFile: ./api_document_details.md
+    prefixHashLink:                        # Default is `user-content-` for github
 ```
 
+<br/>
 
-## yas-http/Summary <a name="yas-http/Summary"></a>
+<a id="user-content-api-yas-http%2fsummary" name="user-content-api-yas-http%2fsummary"></a>
+## yas-http/Summary
+`Api`  
 Summary after all of apis in scene executed done. (It's should be the last step)  
 
 ```yaml
@@ -363,5 +373,6 @@ Summary after all of apis in scene executed done. (It's should be the last step)
     title: Testing result
 ```
 
+<br/>
 
   
